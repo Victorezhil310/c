@@ -9,6 +9,112 @@ const ARENA_B = H - 90;
 const ARENA_CX = (ARENA_L + ARENA_R) * 0.5;
 const ARENA_CY = (ARENA_T + ARENA_B) * 0.5;
 
+const COUNTRIES = {
+  IN: { name: "India", color: "#FF9933" },
+  US: { name: "USA", color: "#3C6EFF" },
+  GB: { name: "UK", color: "#E63946" },
+  JP: { name: "Japan", color: "#FF4D6D" },
+  BR: { name: "Brazil", color: "#2ECC71" },
+  FR: { name: "France", color: "#4EA8DE" },
+  DE: { name: "Germany", color: "#FFBE0B" },
+  IT: { name: "Italy", color: "#06D6A0" },
+  ES: { name: "Spain", color: "#FB5607" },
+  CA: { name: "Canada", color: "#FF2A54" },
+  KR: { name: "South Korea", color: "#72EFDD" },
+  CN: { name: "China", color: "#EF233C" },
+  RU: { name: "Russia", color: "#4361EE" },
+  MX: { name: "Mexico", color: "#38B000" },
+  AU: { name: "Australia", color: "#00B4D8" },
+  TR: { name: "Turkey", color: "#E5383B" },
+  AR: { name: "Argentina", color: "#74C0FC" },
+  PT: { name: "Portugal", color: "#D90429" },
+  NL: { name: "Netherlands", color: "#FF6D00" },
+  ID: { name: "Indonesia", color: "#F72585" },
+  PK: { name: "Pakistan", color: "#2B9348" },
+  BD: { name: "Bangladesh", color: "#007F5F" },
+  LK: { name: "Sri Lanka", color: "#F48C06" },
+  NP: { name: "Nepal", color: "#DC2F02" },
+  SA: { name: "Saudi Arabia", color: "#55A630" },
+  EG: { name: "Egypt", color: "#E09F3E" },
+  NG: { name: "Nigeria", color: "#40916C" },
+  ZA: { name: "South Africa", color: "#FFCA3A" },
+  UA: { name: "Ukraine", color: "#FFD60A" },
+  SE: { name: "Sweden", color: "#0096C7" },
+  NO: { name: "Norway", color: "#EF476F" },
+  CH: { name: "Switzerland", color: "#FF334B" },
+  GR: { name: "Greece", color: "#48CAE4" },
+  PL: { name: "Poland", color: "#FF758F" },
+  TH: { name: "Thailand", color: "#4CC9F0" },
+  VN: { name: "Vietnam", color: "#F77F00" },
+  PH: { name: "Philippines", color: "#3A86FF" },
+  AE: { name: "UAE", color: "#06D6A0" },
+  SG: { name: "Singapore", color: "#FF4D6D" },
+  NZ: { name: "New Zealand", color: "#4CC9F0" },
+  IE: { name: "Ireland", color: "#16A34A" },
+  BE: { name: "Belgium", color: "#EAB308" },
+  AT: { name: "Austria", color: "#EF4444" },
+  FI: { name: "Finland", color: "#3B82F6" },
+  DK: { name: "Denmark", color: "#DC2626" },
+  MY: { name: "Malaysia", color: "#F59E0B" },
+  CL: { name: "Chile", color: "#2563EB" },
+  CO: { name: "Colombia", color: "#FACC15" },
+  PE: { name: "Peru", color: "#E11D48" },
+  VE: { name: "Venezuela", color: "#F59E0B" },
+  MA: { name: "Morocco", color: "#15803D" },
+  DZ: { name: "Algeria", color: "#16A34A" },
+  TN: { name: "Tunisia", color: "#E11D48" },
+  KE: { name: "Kenya", color: "#15803D" },
+  GH: { name: "Ghana", color: "#EAB308" },
+  ETH: { name: "Ethiopia", color: "#10B981" },
+  RO: { name: "Romania", color: "#2563EB" },
+  HU: { name: "Hungary", color: "#059669" },
+  CZ: { name: "Czechia", color: "#2563EB" },
+  SK: { name: "Slovakia", color: "#0284C7" },
+  HR: { name: "Croatia", color: "#DC2626" },
+  RS: { name: "Serbia", color: "#1D4ED8" },
+  BG: { name: "Bulgaria", color: "#059669" },
+  IL: { name: "Israel", color: "#3B82F6" },
+  IR: { name: "Iran", color: "#16A34A" },
+  IQ: { name: "Iraq", color: "#DC2626" },
+  SY: { name: "Syria", color: "#15803D" },
+  JO: { name: "Jordan", color: "#16A34A" },
+  LB: { name: "Lebanon", color: "#EF4444" },
+  KW: { name: "Kuwait", color: "#10B981" },
+  QA: { name: "Qatar", color: "#881337" },
+  OM: { name: "Oman", color: "#DC2626" },
+  BH: { name: "Bahrain", color: "#E11D48" },
+  YE: { name: "Yemen", color: "#B91C1C" },
+  AF: { name: "Afghanistan", color: "#15803D" },
+  UZ: { name: "Uzbekistan", color: "#0284C7" },
+  KZ: { name: "Kazakhstan", color: "#38BDF8" },
+  AM: { name: "Armenia", color: "#D97706" },
+  GE: { name: "Georgia", color: "#DC2626" },
+  AZ: { name: "Azerbaijan", color: "#0284C7" },
+  BY: { name: "Belarus", color: "#16A34A" },
+  MD: { name: "Moldova", color: "#2563EB" },
+  LT: { name: "Lithuania", color: "#D97706" },
+  LV: { name: "Latvia", color: "#9F1239" },
+  EE: { name: "Estonia", color: "#0284C7" },
+  IS: { name: "Iceland", color: "#2563EB" },
+  LU: { name: "Luxembourg", color: "#38BDF8" },
+  MT: { name: "Malta", color: "#DC2626" },
+  CY: { name: "Cyprus", color: "#D97706" },
+  CU: { name: "Cuba", color: "#2563EB" },
+  JM: { name: "Jamaica", color: "#16A34A" },
+  DO: { name: "Dominican Republic", color: "#1E40AF" },
+  PR: { name: "Puerto Rico", color: "#2563EB" },
+  CR: { name: "Costa Rica", color: "#1D4ED8" },
+  PA: { name: "Panama", color: "#DC2626" },
+  EC: { name: "Ecuador", color: "#FACC15" },
+  BO: { name: "Bolivia", color: "#16A34A" },
+  PY: { name: "Paraguay", color: "#DC2626" },
+  UY: { name: "Uruguay", color: "#0284C7" },
+  GT: { name: "Guatemala", color: "#38BDF8" },
+  SV: { name: "El Salvador", color: "#1D4ED8" },
+  HN: { name: "Honduras", color: "#0284C7" },
+  NI: { name: "Nicaragua", color: "#2563EB" }
+};
+
 const THEMES_JS = {
   cyber_neon: { bgTop: "#160c1c", bgBot: "#2a1636", grid: "#3a2852", border: "#ff6edc", accent: "#ffd246", danger: "#ff4646" },
   magma_pit: { bgTop: "#220e0e", bgBot: "#441c16", grid: "#542a26", border: "#ff823c", accent: "#ffdc50", danger: "#ff5a28" },
@@ -34,8 +140,49 @@ const THEMES_JS = {
   steampunk_brass: { bgTop: "#23190f", bgBot: "#4b3719", grid: "#735523", border: "#dca03c", accent: "#ffe678", danger: "#508cdc" },
 };
 
+const PRESETS = [
+  { id: "all_40", label: "All 100+ Flags ∞ Loop", mode: "arena_battle", theme: "cyber_neon", countries: Object.keys(COUNTRIES), title: "WORLD FLAGS TOURNAMENT", subtitle: "WIN = NEXT ROUND!" },
+  { id: "india_vs_world", label: "India vs World", mode: "arena_battle", theme: "cyber_neon", countries: ["IN", "US", "JP", "BR", "GB", "FR", "DE", "PK"], title: "INDIA VS WORLD", subtitle: "WHO WILL SURVIVE?" },
+  { id: "blade_clash", label: "Spinning Blades", mode: "blade_duel", theme: "magma_pit", countries: ["US", "RU", "CN", "IN", "JP", "KR", "BR", "DE"], title: "BLADE DUEL ARENA", subtitle: "WINNER ADVANCES!" },
+  { id: "lava_ring", label: "Lava Ring Survival", mode: "shrinking_ring", theme: "magma_pit", countries: ["FR", "DE", "GB", "IT", "ES", "PT", "NL", "SE"], title: "EURO LAVA SURVIVAL", subtitle: "STAY IN THE CIRCLE!" },
+  { id: "gauntlet_escape", label: "Maze Escape Race", mode: "gauntlet_race", theme: "matrix_grid", countries: ["JP", "KR", "IN", "BR", "CA"], title: "ESCAPE THE GAUNTLET", subtitle: "FIRST TO PORTAL WINS!" },
+  { id: "titan_boss", label: "Titan Boss Raid", mode: "boss_raid", theme: "gold_championship", countries: ["US", "IN", "PK", "BD", "NP", "LK", "CN", "RU"], title: "GIANT BOSS RAID", subtitle: "CHALLENGERS VS TITAN!" },
+  { id: "grow_snowball", label: "Grow & Eat Chaos", mode: "grow_eat", theme: "arctic_ice", countries: ["BR", "AR", "MX", "PT", "ES", "IT", "AU", "NZ"], title: "EAT TO GROW HUGE!", subtitle: "BIGGEST FLAG CRUSHES ALL" }
+];
+
+const DEFAULT_META = {
+  modes: [
+    { id: "arena_battle", name: "Flag Arena Battle" },
+    { id: "blade_duel", name: "Spinning Blade Duel" },
+    { id: "shrinking_ring", name: "Shrinking Lava Ring" },
+    { id: "gauntlet_race", name: "Obstacle Gauntlet Race" },
+    { id: "boss_raid", name: "Giant Titan Boss Raid" },
+    { id: "grow_eat", name: "Grow & Eat Snowball" }
+  ],
+  themes: Object.entries(THEMES_JS).map(([id, t]) => ({ id, name: t.name || id })),
+  audio_styles: [
+    { id: "phonk", name: "Phonk Drive" },
+    { id: "mega_bass", name: "Mega 808 Bass Drop" },
+    { id: "hyper_trap", name: "Hyper Trap" },
+    { id: "epic_bass", name: "Epic Stomp" },
+    { id: "arcade", name: "Retro Arcade" },
+    { id: "cyberpunk", name: "Cyberpunk Synthwave" },
+    { id: "dubstep", name: "Heavy Dubstep Drop" },
+    { id: "metal", name: "Heavy Metal Shred" },
+    { id: "lofi", name: "Lofi Chill Beats" },
+    { id: "orchestral", name: "Cinematic Orchestral War" },
+    { id: "techno", name: "Hard Techno Pulse" },
+    { id: "drift", name: "Tokyo Drift Beat" },
+    { id: "phonk_reverb", name: "Phonk + Slowed Reverb" },
+    { id: "edm_bounce", name: "Festival EDM Bounce" },
+    { id: "none", name: "SFX Only" }
+  ],
+  countries: Object.entries(COUNTRIES).map(([code, c]) => ({ code, name: c.name, color: c.color })),
+  presets: PRESETS
+};
+
 const state = {
-  meta: null,
+  meta: DEFAULT_META,
   config: {
     mode: "arena_battle",
     countries: ["IN", "US", "JP", "BR", "GB", "FR", "DE", "PK"],
@@ -83,6 +230,7 @@ const state = {
   lastBeatIndex: -1,
   sim: null,
   renderPolling: null,
+  localVideos: [],
 };
 
 function mulberry32(seed) {
@@ -101,10 +249,15 @@ function el(id) {
 }
 
 function loadFlagImage(code) {
-  if (state.flagImages.has(code)) return state.flagImages.get(code);
+  const cleanCode = code.toUpperCase();
+  if (state.flagImages.has(cleanCode)) return state.flagImages.get(cleanCode);
   const img = new Image();
-  img.src = `/api/flags/${code}.png`;
-  state.flagImages.set(code, img);
+  img.crossOrigin = "anonymous";
+  img.src = `/api/flags/${cleanCode}.png`;
+  img.onerror = () => {
+    img.src = `https://flagcdn.com/w320/${cleanCode.toLowerCase()}.png`;
+  };
+  state.flagImages.set(cleanCode, img);
   return img;
 }
 
@@ -226,7 +379,7 @@ function tickLiveMusic(sec) {
 }
 
 function getCountryObj(code) {
-  return state.meta?.countries.find((c) => c.code === code) || { code, name: code, color: "#38bdf8" };
+  return state.meta?.countries.find((c) => c.code === code) || { code, name: COUNTRIES[code]?.name || code, color: COUNTRIES[code]?.color || "#38bdf8" };
 }
 
 function spawnFighter(code, idx, totalN, rng, wins = 0, carryHp = null) {
@@ -288,7 +441,7 @@ function initSimulation() {
   const cfg = state.config;
   const rng = mulberry32(cfg.seed || 2026);
   const codes = cfg.countries.length >= 2 ? [...cfg.countries] : ["IN", "US"];
-  const perRound = Math.max(2, Math.min(8, cfg.fighters_per_round));
+  const perRound = Math.max(2, Math.min(12, cfg.fighters_per_round));
 
   let firstBatch;
   let challengerQueue = [];
@@ -699,7 +852,6 @@ function stepSim(dt) {
             nextChallengers = sim.challengerQueue.slice(0, takeN);
             sim.challengerQueue = sim.challengerQueue.slice(takeN);
             if (cfg.infinity_loop && sim.challengerQueue.length === 0) {
-              // Refill queue for true endless play
               const pool = sim.allCodes.filter((c) => c !== sim.winner.code && !nextChallengers.includes(c));
               for (let i = pool.length - 1; i > 0; i--) {
                 const j = Math.floor(sim.rng() * (i + 1));
@@ -913,6 +1065,9 @@ function drawCanvas() {
     } else {
       ctx.fillStyle = f.color;
       ctx.fillRect(f.x - f.radius, f.y - f.radius, f.radius * 2, f.radius * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 20px system-ui";
+      ctx.fillText(f.code, f.x, f.y);
     }
     ctx.restore();
 
@@ -1035,7 +1190,7 @@ function drawCanvas() {
 
 function updateTelemetryUI() {
   const list = el("telemetry-list");
-  if (!state.sim) return;
+  if (!state.sim || !list) return;
   list.innerHTML = "";
   for (const f of state.sim.fighters) {
     const isWin = state.sim.winner === f || state.sim.grandChampion === f;
@@ -1045,7 +1200,7 @@ function updateTelemetryUI() {
     const statusTxt = isWin ? "WIN!" : f.alive ? `${Math.ceil(f.hp)} HP` : "K.O.";
     const streak = f.wins > 0 ? ` • ${f.wins}W` : "";
     row.innerHTML = `
-      <img src="/api/flags/${f.code}.png" alt="${f.code}">
+      <img src="/api/flags/${f.code}.png" onerror="this.src='https://flagcdn.com/w320/${f.code.toLowerCase()}.png'" alt="${f.code}">
       <div class="telemetry-meta">
         <div class="telemetry-name">
           <span>${f.name}${f.isBoss ? " (BOSS)" : ""}${streak}</span>
@@ -1061,6 +1216,7 @@ function updateTelemetryUI() {
 
 function renderModeButtons() {
   const grid = el("mode-grid");
+  if (!grid || !state.meta) return;
   grid.innerHTML = "";
   for (const m of state.meta.modes) {
     const btn = document.createElement("button");
@@ -1079,6 +1235,7 @@ function renderModeButtons() {
 function renderCountryControls() {
   const roster = el("selected-roster");
   const grid = el("country-grid");
+  if (!roster || !grid || !state.meta) return;
   const query = el("country-search").value.trim().toLowerCase();
 
   el("selected-count").textContent = String(state.config.countries.length);
@@ -1089,7 +1246,7 @@ function renderCountryControls() {
     chip.type = "button";
     chip.className = "roster-chip";
     chip.title = "Click to remove";
-    chip.innerHTML = `<img src="/api/flags/${code}.png" alt="${code}"><span>${c.name}</span><span aria-hidden="true">×</span>`;
+    chip.innerHTML = `<img src="/api/flags/${code}.png" onerror="this.src='https://flagcdn.com/w320/${code.toLowerCase()}.png'" alt="${code}"><span>${c.name}</span><span aria-hidden="true">×</span>`;
     chip.addEventListener("click", () => {
       if (state.config.countries.length <= 2) return;
       state.config.countries = state.config.countries.filter((x) => x !== code);
@@ -1107,7 +1264,7 @@ function renderCountryControls() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `country-chip${sel ? " selected" : ""}`;
-      btn.innerHTML = `<img src="/api/flags/${c.code}.png" alt="${c.code}"><span>${c.name}</span>`;
+      btn.innerHTML = `<img src="/api/flags/${c.code}.png" onerror="this.src='https://flagcdn.com/w320/${c.code.toLowerCase()}.png'" alt="${c.code}"><span>${c.name}</span>`;
       btn.addEventListener("click", () => {
         if (sel) {
           if (state.config.countries.length <= 2) return;
@@ -1125,10 +1282,10 @@ function renderCountryControls() {
 function syncFormFromConfig() {
   el("input-title").value = state.config.title;
   el("input-subtitle").value = state.config.subtitle;
-  el("ctrl-theme").value = state.config.theme;
-  el("ctrl-audio_style").value = state.config.audio_style;
-  el("ctrl-winner_heal_mode").value = state.config.winner_heal_mode;
-  el("ctrl-seed").value = String(state.config.seed);
+  if (el("ctrl-theme")) el("ctrl-theme").value = state.config.theme;
+  if (el("ctrl-audio_style")) el("ctrl-audio_style").value = state.config.audio_style;
+  if (el("ctrl-winner_heal_mode")) el("ctrl-winner_heal_mode").value = state.config.winner_heal_mode;
+  if (el("ctrl-seed")) el("ctrl-seed").value = String(state.config.seed);
 
   const sliders = [
     ["fighters_per_round", (v) => `${v}`],
@@ -1145,8 +1302,10 @@ function syncFormFromConfig() {
     ["duration", (v) => `${v}s`],
   ];
   for (const [key, fmt] of sliders) {
-    el(`ctrl-${key}`).value = String(state.config[key]);
-    el(`val-${key}`).textContent = fmt(state.config[key]);
+    if (el(`ctrl-${key}`)) {
+      el(`ctrl-${key}`).value = String(state.config[key]);
+      if (el(`val-${key}`)) el(`val-${key}`).textContent = fmt(state.config[key]);
+    }
   }
 
   [
@@ -1154,7 +1313,7 @@ function syncFormFromConfig() {
     "cartoon_eyes", "trails", "particles", "screen_shake", "damage_popups",
     "shockwaves", "bass_pulse", "confetti", "sfx_enabled",
   ].forEach((k) => {
-    el(`ctrl-${k}`).checked = Boolean(state.config[k]);
+    if (el(`ctrl-${k}`)) el(`ctrl-${k}`).checked = Boolean(state.config[k]);
   });
 
   renderModeButtons();
@@ -1162,57 +1321,71 @@ function syncFormFromConfig() {
 }
 
 function bindControls() {
-  el("input-title").addEventListener("input", (e) => { state.config.title = e.target.value; });
-  el("input-subtitle").addEventListener("input", (e) => { state.config.subtitle = e.target.value; });
-  el("country-search").addEventListener("input", renderCountryControls);
+  if (el("input-title")) el("input-title").addEventListener("input", (e) => { state.config.title = e.target.value; });
+  if (el("input-subtitle")) el("input-subtitle").addEventListener("input", (e) => { state.config.subtitle = e.target.value; });
+  if (el("country-search")) el("country-search").addEventListener("input", renderCountryControls);
 
-  el("ctrl-theme").addEventListener("change", (e) => { state.config.theme = e.target.value; });
-  el("ctrl-audio_style").addEventListener("change", (e) => { state.config.audio_style = e.target.value; });
-  el("ctrl-winner_heal_mode").addEventListener("change", (e) => { state.config.winner_heal_mode = e.target.value; });
-  el("ctrl-seed").addEventListener("change", (e) => {
-    state.config.seed = Math.max(1, Number(e.target.value) || 2026);
-    initSimulation();
-  });
-  el("btn-reroll-seed").addEventListener("click", () => {
-    state.config.seed = Math.floor(1000 + Math.random() * 90000);
-    el("ctrl-seed").value = String(state.config.seed);
-    initSimulation();
-  });
-
-  el("btn-all-40").addEventListener("click", () => {
-    state.config.countries = state.meta.countries.map((c) => c.code);
-    state.config.tournament_loop = true;
-    state.config.infinity_loop = true;
-    syncFormFromConfig();
-    initSimulation();
-  });
-
-  el("btn-top-16").addEventListener("click", () => {
-    state.config.countries = state.meta.countries.slice(0, 16).map((c) => c.code);
-    state.config.tournament_loop = true;
-    syncFormFromConfig();
-    initSimulation();
-  });
-
-  el("btn-random-4").addEventListener("click", () => {
-    state.config.countries = [...state.meta.countries].sort(() => Math.random() - 0.5).slice(0, 4).map((c) => c.code);
-    renderCountryControls();
-    initSimulation();
-  });
-
-  el("btn-clear-fighters").addEventListener("click", () => {
-    state.config.countries = ["IN", "US", "JP", "BR"];
-    renderCountryControls();
-    initSimulation();
-  });
-
-  el("btn-reset-physics").addEventListener("click", () => {
-    Object.assign(state.config, {
-      ball_size: 165, gravity: 420, speed_mult: 1.0, bounciness: 0.96, start_hp: 100, damage_mult: 1.0,
+  if (el("ctrl-theme")) el("ctrl-theme").addEventListener("change", (e) => { state.config.theme = e.target.value; });
+  if (el("ctrl-audio_style")) el("ctrl-audio_style").addEventListener("change", (e) => { state.config.audio_style = e.target.value; });
+  if (el("ctrl-winner_heal_mode")) el("ctrl-winner_heal_mode").addEventListener("change", (e) => { state.config.winner_heal_mode = e.target.value; });
+  if (el("ctrl-seed")) {
+    el("ctrl-seed").addEventListener("change", (e) => {
+      state.config.seed = Math.max(1, Number(e.target.value) || 2026);
+      initSimulation();
     });
-    syncFormFromConfig();
-    initSimulation();
-  });
+  }
+  if (el("btn-reroll-seed")) {
+    el("btn-reroll-seed").addEventListener("click", () => {
+      state.config.seed = Math.floor(1000 + Math.random() * 90000);
+      if (el("ctrl-seed")) el("ctrl-seed").value = String(state.config.seed);
+      initSimulation();
+    });
+  }
+
+  if (el("btn-all-40")) {
+    el("btn-all-40").addEventListener("click", () => {
+      state.config.countries = state.meta.countries.map((c) => c.code);
+      state.config.tournament_loop = true;
+      state.config.infinity_loop = true;
+      syncFormFromConfig();
+      initSimulation();
+    });
+  }
+
+  if (el("btn-top-16")) {
+    el("btn-top-16").addEventListener("click", () => {
+      state.config.countries = state.meta.countries.slice(0, 16).map((c) => c.code);
+      state.config.tournament_loop = true;
+      syncFormFromConfig();
+      initSimulation();
+    });
+  }
+
+  if (el("btn-random-4")) {
+    el("btn-random-4").addEventListener("click", () => {
+      state.config.countries = [...state.meta.countries].sort(() => Math.random() - 0.5).slice(0, 4).map((c) => c.code);
+      renderCountryControls();
+      initSimulation();
+    });
+  }
+
+  if (el("btn-clear-fighters")) {
+    el("btn-clear-fighters").addEventListener("click", () => {
+      state.config.countries = ["IN", "US", "JP", "BR"];
+      renderCountryControls();
+      initSimulation();
+    });
+  }
+
+  if (el("btn-reset-physics")) {
+    el("btn-reset-physics").addEventListener("click", () => {
+      Object.assign(state.config, {
+        ball_size: 165, gravity: 420, speed_mult: 1.0, bounciness: 0.96, start_hp: 100, damage_mult: 1.0,
+      });
+      syncFormFromConfig();
+      initSimulation();
+    });
+  }
 
   const sliderMap = [
     ["fighters_per_round", Number, (v) => `${v}`, true],
@@ -1229,12 +1402,14 @@ function bindControls() {
     ["duration", Number, (v) => `${v}s`, false],
   ];
   for (const [key, parse, fmt, resetSim] of sliderMap) {
-    el(`ctrl-${key}`).addEventListener("input", (e) => {
-      const val = parse(e.target.value);
-      state.config[key] = val;
-      el(`val-${key}`).textContent = fmt(val);
-      if (resetSim) initSimulation();
-    });
+    if (el(`ctrl-${key}`)) {
+      el(`ctrl-${key}`).addEventListener("input", (e) => {
+        const val = parse(e.target.value);
+        state.config[key] = val;
+        if (el(`val-${key}`)) el(`val-${key}`).textContent = fmt(val);
+        if (resetSim) initSimulation();
+      });
+    }
   }
 
   [
@@ -1243,29 +1418,43 @@ function bindControls() {
     ["particles", false], ["screen_shake", false], ["damage_popups", false],
     ["shockwaves", false], ["bass_pulse", false], ["confetti", false], ["sfx_enabled", false],
   ].forEach(([k, resetSim]) => {
-    el(`ctrl-${k}`).addEventListener("change", (e) => {
-      state.config[k] = e.target.checked;
-      if (resetSim) initSimulation();
+    if (el(`ctrl-${k}`)) {
+      el(`ctrl-${k}`).addEventListener("change", (e) => {
+        state.config[k] = e.target.checked;
+        if (resetSim) initSimulation();
+      });
+    }
+  });
+
+  if (el("ctrl-resolution")) {
+    el("ctrl-resolution").addEventListener("change", (e) => {
+      const parts = e.target.value.split("x").map(Number);
+      if (parts.length === 2 && !isNaN(parts[0])) {
+        state.config.width = parts[0];
+        state.config.height = parts[1];
+      }
     });
-  });
+  }
+  if (el("ctrl-fps")) {
+    el("ctrl-fps").addEventListener("change", (e) => { state.config.fps = Number(e.target.value); });
+  }
+  if (el("ctrl-filename")) {
+    el("ctrl-filename").addEventListener("input", (e) => { state.config.filename = e.target.value; });
+  }
 
-  el("ctrl-resolution").addEventListener("change", (e) => {
-    const [w, h] = e.target.value.split("x").map(Number);
-    state.config.width = w;
-    state.config.height = h;
-  });
-  el("ctrl-fps").addEventListener("change", (e) => { state.config.fps = Number(e.target.value); });
-  el("ctrl-filename").addEventListener("input", (e) => { state.config.filename = e.target.value; });
-
-  el("btn-play-pause").addEventListener("click", () => {
-    state.paused = !state.paused;
-    el("btn-play-pause").textContent = state.paused ? "Play" : "Pause";
-  });
-  el("btn-restart").addEventListener("click", () => {
-    state.paused = false;
-    el("btn-play-pause").textContent = "Pause";
-    initSimulation();
-  });
+  if (el("btn-play-pause")) {
+    el("btn-play-pause").addEventListener("click", () => {
+      state.paused = !state.paused;
+      el("btn-play-pause").textContent = state.paused ? "Play" : "Pause";
+    });
+  }
+  if (el("btn-restart")) {
+    el("btn-restart").addEventListener("click", () => {
+      state.paused = false;
+      if (el("btn-play-pause")) el("btn-play-pause").textContent = "Pause";
+      initSimulation();
+    });
+  }
   document.querySelectorAll(".speed-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.playSpeed = Number(btn.dataset.speed);
@@ -1273,57 +1462,74 @@ function bindControls() {
       btn.classList.add("active");
     });
   });
-  el("btn-live-audio").addEventListener("click", () => {
-    state.audioOn = !state.audioOn;
-    if (state.audioOn) ensureAudioCtx();
-    el("btn-live-audio").textContent = state.audioOn ? "Audio: ON" : "Audio: OFF";
-  });
-  el("btn-snapshot").addEventListener("click", () => {
-    const a = document.createElement("a");
-    a.href = el("preview-canvas").toDataURL("image/png");
-    a.download = `short_snapshot_${Date.now()}.png`;
-    a.click();
-  });
+  if (el("btn-live-audio")) {
+    el("btn-live-audio").addEventListener("click", () => {
+      state.audioOn = !state.audioOn;
+      if (state.audioOn) ensureAudioCtx();
+      el("btn-live-audio").textContent = state.audioOn ? "Audio: ON" : "Audio: OFF";
+    });
+  }
+  if (el("btn-snapshot")) {
+    el("btn-snapshot").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = el("preview-canvas").toDataURL("image/png");
+      a.download = `short_snapshot_${Date.now()}.png`;
+      a.click();
+    });
+  }
 
-  el("tab-live").addEventListener("click", () => switchView("live"));
-  el("tab-player").addEventListener("click", () => switchView("player"));
+  if (el("tab-live")) el("tab-live").addEventListener("click", () => switchView("live"));
+  if (el("tab-player")) el("tab-player").addEventListener("click", () => switchView("player"));
 
-  el("btn-generate-mp4").addEventListener("click", triggerRender);
-  el("top-render-btn").addEventListener("click", triggerRender);
-  el("btn-refresh-videos").addEventListener("click", loadVideos);
+  if (el("btn-generate-mp4")) el("btn-generate-mp4").addEventListener("click", triggerRender);
+  if (el("top-render-btn")) el("top-render-btn").addEventListener("click", triggerRender);
+  if (el("btn-refresh-videos")) el("btn-refresh-videos").addEventListener("click", loadVideos);
 }
 
 function switchView(which) {
   const isLive = which === "live";
-  el("tab-live").classList.toggle("active", isLive);
-  el("tab-player").classList.toggle("active", !isLive);
-  el("tab-live").setAttribute("aria-selected", String(isLive));
-  el("tab-player").setAttribute("aria-selected", String(!isLive));
-  el("live-view").classList.toggle("hidden", !isLive);
-  el("transport-bar").classList.toggle("hidden", !isLive);
-  el("player-view").classList.toggle("hidden", isLive);
+  if (el("tab-live")) {
+    el("tab-live").classList.toggle("active", isLive);
+    el("tab-live").setAttribute("aria-selected", String(isLive));
+  }
+  if (el("tab-player")) {
+    el("tab-player").classList.toggle("active", !isLive);
+    el("tab-player").setAttribute("aria-selected", String(!isLive));
+  }
+  if (el("live-view")) el("live-view").classList.toggle("hidden", !isLive);
+  if (el("transport-bar")) el("transport-bar").classList.toggle("hidden", !isLive);
+  if (el("player-view")) el("player-view").classList.toggle("hidden", isLive);
 }
 
 function playVideoInStudio(url) {
   switchView("player");
-  el("player-empty").classList.add("hidden");
+  if (el("player-empty")) el("player-empty").classList.add("hidden");
   const vid = el("mp4-player");
-  vid.src = url;
-  vid.load();
-  vid.play().catch(() => {});
+  if (vid) {
+    vid.src = url;
+    vid.load();
+    vid.play().catch(() => {});
+  }
 }
 
-async function loadVideos() {
-  const res = await fetch("/api/videos");
-  const data = await res.json();
+function addLocalVideoToLibrary(filename, sizeBytes, url) {
+  state.localVideos.unshift({ filename, size_bytes: sizeBytes, url });
+  renderVideoLibraryUI();
+}
+
+function renderVideoLibraryUI() {
   const list = el("video-library");
-  el("video-count").textContent = String(data.videos.length);
+  if (!list) return;
+  const countEl = el("video-count");
+  if (countEl) countEl.textContent = String(state.localVideos.length);
   list.innerHTML = "";
-  if (data.videos.length === 0) {
+
+  if (state.localVideos.length === 0) {
     list.innerHTML = `<p class="progress-text">No MP4 files generated yet. Click GENERATE REAL MP4 above.</p>`;
     return;
   }
-  for (const v of data.videos) {
+
+  for (const v of state.localVideos) {
     const mb = (v.size_bytes / (1024 * 1024)).toFixed(2);
     const item = document.createElement("div");
     item.className = "video-item";
@@ -1334,17 +1540,129 @@ async function loadVideos() {
       </div>
       <div class="video-item-actions">
         <button type="button" class="btn btn-xs btn-primary play-btn">Play</button>
-        <a class="btn btn-xs" href="${v.url}?download=1" download="${v.filename}">Download</a>
+        <a class="btn btn-xs" href="${v.url}" download="${v.filename}">Download</a>
         <button type="button" class="btn btn-xs btn-danger del-btn">Delete</button>
       </div>
     `;
     item.querySelector(".play-btn").addEventListener("click", () => playVideoInStudio(v.url));
-    item.querySelector(".del-btn").addEventListener("click", async () => {
-      await fetch(`/api/videos/${encodeURIComponent(v.filename)}`, { method: "DELETE" });
-      await loadVideos();
+    item.querySelector(".del-btn").addEventListener("click", () => {
+      state.localVideos = state.localVideos.filter((x) => x.filename !== v.filename);
+      renderVideoLibraryUI();
     });
     list.appendChild(item);
   }
+}
+
+async function loadVideos() {
+  try {
+    const res = await fetch("/api/videos");
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.videos)) {
+        state.localVideos = data.videos;
+      }
+    }
+  } catch (err) {
+    console.warn("Server videos offline, showing local library:", err);
+  }
+  renderVideoLibraryUI();
+}
+
+function recordCanvasClientSide() {
+  const btn = el("btn-generate-mp4");
+  const topBtn = el("top-render-btn");
+  const progressFill = el("render-progress-fill");
+  const progressText = el("render-progress-text");
+
+  const canvas = el("preview-canvas");
+  if (!canvas) return;
+
+  const fpsVal = state.config.fps || 60;
+  const stream = canvas.captureStream ? canvas.captureStream(fpsVal) : canvas.mozCaptureStream ? canvas.mozCaptureStream(fpsVal) : null;
+
+  if (!stream) {
+    alert("Canvas video capture is not supported on this browser.");
+    btn.disabled = false;
+    topBtn.disabled = false;
+    return;
+  }
+
+  if (state.audioOn) {
+    const actx = ensureAudioCtx();
+    if (actx) {
+      try {
+        const dest = actx.createMediaStreamDestination();
+        const atrack = dest.stream.getAudioTracks()[0];
+        if (atrack) stream.addTrack(atrack);
+      } catch (e) {}
+    }
+  }
+
+  let mimeType = 'video/webm;codecs=vp9,opus';
+  if (typeof MediaRecorder !== "undefined" && !MediaRecorder.isTypeSupported(mimeType)) {
+    mimeType = 'video/webm';
+  }
+
+  let mediaRecorder;
+  try {
+    mediaRecorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12000000 });
+  } catch (e) {
+    try {
+      mediaRecorder = new MediaRecorder(stream);
+    } catch (err) {
+      alert("MediaRecorder not supported on this browser.");
+      btn.disabled = false;
+      topBtn.disabled = false;
+      return;
+    }
+  }
+
+  const chunks = [];
+  mediaRecorder.ondataavailable = (e) => {
+    if (e.data && e.data.size > 0) chunks.push(e.data);
+  };
+
+  const durSec = state.config.duration || 30;
+  const filename = state.config.filename ?
+    (state.config.filename.endsWith(".mp4") || state.config.filename.endsWith(".webm") ? state.config.filename : `${state.config.filename}.mp4`)
+    : `${state.config.mode}_${Date.now()}.mp4`;
+
+  mediaRecorder.onstop = () => {
+    const blob = new Blob(chunks, { type: mediaRecorder.mimeType || 'video/webm' });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+
+    playVideoInStudio(url);
+    addLocalVideoToLibrary(filename, blob.size, url);
+
+    btn.disabled = false;
+    topBtn.disabled = false;
+    el("server-status").textContent = "Ready";
+    progressText.textContent = `✨ Export Completed & Downloaded: ${filename}`;
+  };
+
+  initSimulation();
+  state.paused = false;
+  mediaRecorder.start();
+
+  let elapsed = 0;
+  const timer = setInterval(() => {
+    elapsed += 0.25;
+    const pct = Math.min(100, Math.round((elapsed / durSec) * 100));
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressText) progressText.textContent = `Live Canvas Export: ${Math.floor(elapsed)}s / ${durSec}s (${pct}%)`;
+
+    if (elapsed >= durSec) {
+      clearInterval(timer);
+      if (mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+      }
+    }
+  }, 250);
 }
 
 async function triggerRender() {
@@ -1352,9 +1670,13 @@ async function triggerRender() {
   const topBtn = el("top-render-btn");
   btn.disabled = true;
   topBtn.disabled = true;
-  el("render-progress-wrap").classList.remove("hidden");
-  el("render-progress-fill").style.width = "4%";
-  el("render-progress-text").textContent = "Submitting render job...";
+
+  const progressWrap = el("render-progress-wrap");
+  const progressFill = el("render-progress-fill");
+  const progressText = el("render-progress-text");
+  if (progressWrap) progressWrap.classList.remove("hidden");
+  if (progressFill) progressFill.style.width = "4%";
+  if (progressText) progressText.textContent = "Submitting render job...";
   el("server-status").textContent = "Rendering...";
 
   try {
@@ -1363,94 +1685,111 @@ async function triggerRender() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(state.config),
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "Render request failed");
-
-    if (state.renderPolling) clearInterval(state.renderPolling);
-    state.renderPolling = setInterval(async () => {
-      try {
-        const sres = await fetch(`/api/render/${data.job_id}`);
-        const job = await sres.json();
-        el("render-progress-fill").style.width = `${job.percent || 5}%`;
-        el("render-progress-text").textContent = `${job.stage.toUpperCase()} (${job.frame}/${job.total} frames — ${job.percent}%)`;
-        if (job.status === "done") {
-          clearInterval(state.renderPolling);
-          state.renderPolling = null;
-          btn.disabled = false;
-          topBtn.disabled = false;
-          el("server-status").textContent = "Ready";
-          el("render-progress-text").textContent = `DONE: ${job.result.filename} (${(job.result.size_bytes / 1048576).toFixed(2)} MB) • ${job.result.rounds} Rounds • Winner: ${job.result.winner}`;
-          await loadVideos();
-          playVideoInStudio(`/outputs/${job.result.filename}`);
-        } else if (job.status === "error") {
-          clearInterval(state.renderPolling);
-          state.renderPolling = null;
-          btn.disabled = false;
-          topBtn.disabled = false;
-          el("server-status").textContent = "Error";
-          el("render-progress-text").textContent = `ERROR: ${job.error}`;
-        }
-      } catch (err) {
-        clearInterval(state.renderPolling);
-        btn.disabled = false;
-        topBtn.disabled = false;
-        el("render-progress-text").textContent = `Polling error: ${err.message}`;
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.job_id) {
+        if (state.renderPolling) clearInterval(state.renderPolling);
+        state.renderPolling = setInterval(async () => {
+          try {
+            const sres = await fetch(`/api/render/${data.job_id}`);
+            const job = await sres.json();
+            if (progressFill) progressFill.style.width = `${job.percent || 5}%`;
+            if (progressText) progressText.textContent = `${(job.stage || "RENDERING").toUpperCase()} (${job.frame || 0}/${job.total || 0} frames — ${job.percent || 0}%)`;
+            if (job.status === "done") {
+              clearInterval(state.renderPolling);
+              state.renderPolling = null;
+              btn.disabled = false;
+              topBtn.disabled = false;
+              el("server-status").textContent = "Ready";
+              if (progressText) progressText.textContent = `DONE: ${job.result.filename} (${(job.result.size_bytes / 1048576).toFixed(2)} MB) • Winner: ${job.result.winner}`;
+              await loadVideos();
+              playVideoInStudio(`/outputs/${job.result.filename}`);
+            } else if (job.status === "error" || job.status === "failed") {
+              clearInterval(state.renderPolling);
+              state.renderPolling = null;
+              console.warn("Backend job failed, recording canvas client-side instead:", job.error);
+              recordCanvasClientSide();
+            }
+          } catch (err) {
+            clearInterval(state.renderPolling);
+            state.renderPolling = null;
+            recordCanvasClientSide();
+          }
+        }, 350);
+        return;
       }
-    }, 350);
+    }
   } catch (err) {
-    btn.disabled = false;
-    topBtn.disabled = false;
-    el("server-status").textContent = "Error";
-    el("render-progress-text").textContent = `Failed: ${err.message}`;
+    console.warn("Backend render endpoint unavailable, recording client-side:", err);
   }
+
+  recordCanvasClientSide();
 }
 
 async function boot() {
-  const res = await fetch("/api/meta");
-  state.meta = await res.json();
+  try {
+    const res = await fetch("/api/meta");
+    if (res.ok) {
+      state.meta = await res.json();
+    } else {
+      state.meta = DEFAULT_META;
+    }
+  } catch (err) {
+    console.warn("Backend meta unavailable, using built-in v1.01 meta:", err);
+    state.meta = DEFAULT_META;
+  }
 
   const themeSel = el("ctrl-theme");
-  state.meta.themes.forEach((t) => {
-    const opt = document.createElement("option");
-    opt.value = t.id;
-    opt.textContent = t.name;
-    themeSel.appendChild(opt);
-  });
+  if (themeSel) {
+    themeSel.innerHTML = "";
+    state.meta.themes.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t.id;
+      opt.textContent = t.name;
+      themeSel.appendChild(opt);
+    });
+  }
 
   const audioSel = el("ctrl-audio_style");
-  state.meta.audio_styles.forEach((a) => {
-    const opt = document.createElement("option");
-    opt.value = a.id;
-    opt.textContent = a.name;
-    audioSel.appendChild(opt);
-  });
+  if (audioSel) {
+    audioSel.innerHTML = "";
+    state.meta.audio_styles.forEach((a) => {
+      const opt = document.createElement("option");
+      opt.value = a.id;
+      opt.textContent = a.name;
+      audioSel.appendChild(opt);
+    });
+  }
 
   const presetsBar = el("presets-bar");
-  state.meta.presets.forEach((p) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "preset-pill";
-    b.textContent = p.label;
-    b.addEventListener("click", () => {
-      Object.assign(state.config, {
-        mode: p.mode,
-        countries: [...p.countries],
-        title: p.title,
-        subtitle: p.subtitle,
-        theme: p.theme,
-        audio_style: p.audio_style,
-        bpm: p.bpm,
-        tournament_loop: p.tournament_loop ?? true,
-        infinity_loop: p.infinity_loop ?? true,
-        fighters_per_round: p.fighters_per_round ?? 4,
-        bass_boost: p.bass_boost ?? 1.4,
+  if (presetsBar) {
+    presetsBar.innerHTML = "";
+    state.meta.presets.forEach((p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "preset-pill";
+      b.textContent = p.label;
+      b.addEventListener("click", () => {
+        Object.assign(state.config, {
+          mode: p.mode,
+          countries: [...p.countries],
+          title: p.title,
+          subtitle: p.subtitle,
+          theme: p.theme,
+          audio_style: p.audio_style || "phonk",
+          bpm: p.bpm || 150,
+          tournament_loop: p.tournament_loop ?? true,
+          infinity_loop: p.infinity_loop ?? true,
+          fighters_per_round: p.fighters_per_round ?? 4,
+          bass_boost: p.bass_boost ?? 1.4,
+        });
+        syncFormFromConfig();
+        initSimulation();
+        switchView("live");
       });
-      syncFormFromConfig();
-      initSimulation();
-      switchView("live");
+      presetsBar.appendChild(b);
     });
-    presetsBar.appendChild(b);
-  });
+  }
 
   syncFormFromConfig();
   bindControls();
@@ -1471,6 +1810,6 @@ async function boot() {
 }
 
 boot().catch((err) => {
-  el("server-status").textContent = "Boot Error";
-  console.error(err);
+  if (el("server-status")) el("server-status").textContent = "Boot Error";
+  console.error("Boot error:", err);
 });
