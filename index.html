@@ -3,41 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Viral Shorts Studio — Multi-Port Hybrid Studio</title>
+  <title>Viral Shorts Studio — Multi-Mode Generator</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-badge">VS</span>
+      <span class="brand-badge" aria-hidden="true">VS</span>
       <div>
         <h1>Viral Shorts Studio</h1>
-        <p class="brand-sub">Real Physics • Hybrid Online / Offline Canvas Engine</p>
+        <p class="brand-sub">Real Physics • Live WebAudio • Real H.264 MP4 Export</p>
       </div>
     </div>
 
-    <div class="presets-bar" id="presets-bar"></div>
+    <div class="presets-bar" id="presets-bar" aria-label="Viral presets"></div>
 
     <div class="topbar-actions">
-      <div class="port-selector">
-        <label for="port-select">Port:</label>
-        <select id="port-select">
-          <option value="auto" selected>Auto (8765 / 8976)</option>
-          <option value="8765">8765</option>
-          <option value="8976">8976</option>
-        </select>
-      </div>
-      <span class="status-pill status-connecting" id="server-status">Checking Connection...</span>
-      <button type="button" class="btn btn-primary" id="btn-export-mp4">🎬 Export MP4</button>
+      <span class="status-pill" id="server-status">Ready</span>
+      <button type="button" class="btn btn-primary" id="top-render-btn">Export MP4</button>
     </div>
   </header>
 
   <main class="studio-grid">
-    <!-- LEFT PANEL: CONTROLS & CONFIG -->
-    <aside class="panel panel-left">
+    <!-- LEFT SIDE CONTROLS -->
+    <aside class="panel panel-left" aria-label="Creation and physics controls">
       <section class="card">
         <div class="card-head">
-          <h2>1. Format Mode</h2>
+          <h2>1. Viral Format Mode</h2>
         </div>
         <div class="mode-grid" id="mode-grid"></div>
       </section>
@@ -49,20 +41,20 @@
         <div class="field-stack">
           <label class="field">
             <span>Top Headline</span>
-            <input type="text" id="input-title" maxlength="36" value="WORLD FLAGS TOURNAMENT">
+            <input type="text" id="input-title" maxlength="32" value="INDIA VS WORLD">
           </label>
           <label class="field">
             <span>Sub-Hook</span>
-            <input type="text" id="input-subtitle" maxlength="40" value="WIN = ADVANCE TO NEXT ROUND!">
+            <input type="text" id="input-subtitle" maxlength="38" value="WHO WILL SURVIVE?">
           </label>
         </div>
       </section>
 
       <section class="card">
         <div class="card-head">
-          <h2>3. Fighters (<span id="selected-count">4</span>/40)</h2>
+          <h2>3. Fighters (<span id="selected-count">4</span>/100+)</h2>
           <div class="mini-actions">
-            <button type="button" class="btn btn-xs btn-primary" id="btn-all-40">All 40</button>
+            <button type="button" class="btn btn-xs btn-primary" id="btn-all-40">All 100+</button>
             <button type="button" class="btn btn-xs" id="btn-top-16">Top 16</button>
             <button type="button" class="btn btn-xs" id="btn-random-4">Rand 4</button>
             <button type="button" class="btn btn-xs" id="btn-clear-fighters">Reset</button>
@@ -70,14 +62,15 @@
         </div>
         <div class="selected-roster" id="selected-roster"></div>
         <label class="field">
-          <input type="search" id="country-search" placeholder="Search countries (India, USA, Japan, Brazil)...">
+          <span class="sr-only">Search countries</span>
+          <input type="search" id="country-search" placeholder="Search 100+ countries (e.g. India, Japan, USA)...">
         </label>
         <div class="country-grid" id="country-grid"></div>
       </section>
 
       <section class="card">
         <div class="card-head">
-          <h2>4. Tournament Rules</h2>
+          <h2>4. Win → Next Round Loop</h2>
         </div>
         <div class="toggle-grid">
           <label class="toggle-item"><input type="checkbox" id="ctrl-tournament_loop" checked><span>Win → Next Round</span></label>
@@ -85,116 +78,209 @@
         </div>
         <div class="slider-list">
           <label class="slider-row">
-            <span>Fighters / Round <strong id="val-fighters_per_round">4</strong></span>
+            <span>Fighters Per Round <strong id="val-fighters_per_round">4</strong></span>
             <input type="range" id="ctrl-fighters_per_round" min="2" max="12" step="1" value="4">
           </label>
         </div>
+        <label class="field">
+          <span>Winner Carryover HP</span>
+          <select id="ctrl-winner_heal_mode">
+            <option value="full" selected>Full Heal (100% HP)</option>
+            <option value="half">+50% Heal Between Rounds</option>
+            <option value="keep">Keep Remaining HP (Hardcore)</option>
+          </select>
+        </label>
       </section>
 
       <section class="card">
         <div class="card-head">
-          <h2>5. Arena Theme &amp; Physics (22+ Themes)</h2>
-          <button type="button" class="btn btn-xs" id="btn-reset-physics">Reset</button>
-        </div>
-        <div class="field-stack" style="margin-bottom: 12px;">
-          <label class="field">
-            <span>Arena Visual Theme</span>
-            <select id="ctrl-theme"></select>
-          </label>
+          <h2>4. Physics Engine</h2>
+          <button type="button" class="btn btn-xs" id="btn-reset-physics">Defaults</button>
         </div>
         <div class="slider-list">
           <label class="slider-row">
-            <span>Gravity <strong id="val-gravity">980</strong></span>
-            <input type="range" id="ctrl-gravity" min="200" max="2500" step="50" value="980">
+            <span>Fighter Size <strong id="val-ball_size">165px</strong></span>
+            <input type="range" id="ctrl-ball_size" min="90" max="220" step="5" value="165">
           </label>
           <label class="slider-row">
-            <span>Bounciness <strong id="val-restitution">0.75</strong></span>
-            <input type="range" id="ctrl-restitution" min="0.2" max="0.98" step="0.02" value="0.75">
+            <span>Gravity <strong id="val-gravity">420</strong></span>
+            <input type="range" id="ctrl-gravity" min="0" max="900" step="20" value="420">
           </label>
           <label class="slider-row">
-            <span>Bass Boost <strong id="val-bass_boost">1.5</strong></span>
-            <input type="range" id="ctrl-bass_boost" min="0.5" max="3.0" step="0.1" value="1.5">
+            <span>Speed Multiplier <strong id="val-speed_mult">1.00x</strong></span>
+            <input type="range" id="ctrl-speed_mult" min="0.5" max="2.2" step="0.05" value="1.0">
+          </label>
+          <label class="slider-row">
+            <span>Bounciness <strong id="val-bounciness">0.96</strong></span>
+            <input type="range" id="ctrl-bounciness" min="0.6" max="1.12" step="0.02" value="0.96">
+          </label>
+          <label class="slider-row">
+            <span>Starting HP <strong id="val-start_hp">100</strong></span>
+            <input type="range" id="ctrl-start_hp" min="50" max="300" step="10" value="100">
+          </label>
+          <label class="slider-row">
+            <span>Damage Scale <strong id="val-damage_mult">1.00x</strong></span>
+            <input type="range" id="ctrl-damage_mult" min="0.5" max="3.0" step="0.1" value="1.0">
           </label>
         </div>
       </section>
 
       <section class="card">
         <div class="card-head">
-          <h2>6. Export Quality (4K & 120 FPS)</h2>
+          <h2>5. Arena &amp; Infinity FX</h2>
         </div>
-        <div class="field-stack">
-          <label class="field">
-            <span>Resolution Preset</span>
-            <select id="ctrl-resolution">
-              <option value="720p">720p HD (720x1280)</option>
-              <option value="1080p">1080p Full HD (1080x1920)</option>
-              <option value="4k" selected>🔥 4K Ultra HD (2160x3840)</option>
-              <option value="8k">🌟 8K Super HD (4320x7680)</option>
-              <option value="16k">⚡ 16K Extreme Ultra (8640x15360)</option>
-            </select>
+        <label class="field">
+          <span>Arena Theme</span>
+          <select id="ctrl-theme"></select>
+        </label>
+        <div class="toggle-grid">
+          <label class="toggle-item"><input type="checkbox" id="ctrl-shrinking_zone"><span>Shrinking Zone</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-powerups" checked><span>Power-Up Orbs</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-cartoon_eyes" checked><span>Cartoon Eyes</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-trails" checked><span>Motion Trails</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-particles" checked><span>Hit Sparks</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-screen_shake" checked><span>Screen Shake</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-damage_popups" checked><span>Damage Popups</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-shockwaves" checked><span>Shockwaves</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-bass_pulse" checked><span>Bass Pulse Glow</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-confetti" checked><span>Winner Confetti</span></label>
+        </div>
+        <div class="seed-row">
+          <label class="field seed-input">
+            <span>Seed</span>
+            <input type="number" id="ctrl-seed" value="2026" min="1" max="999999">
           </label>
-          <label class="field">
-            <span>Frame Rate (FPS)</span>
-            <select id="ctrl-fps">
-              <option value="30">30 FPS Standard</option>
-              <option value="60">60 FPS Smooth</option>
-              <option value="120" selected>⚡ 120 FPS Ultra Smooth</option>
-            </select>
-          </label>
+          <button type="button" class="btn btn-secondary" id="btn-reroll-seed">New Seed</button>
         </div>
       </section>
     </aside>
 
-    <!-- RIGHT PANEL: LIVE PREVIEW & VIDEO DRAWER -->
-    <section class="panel panel-right">
-      <div class="preview-header">
-        <div class="preview-title">
-          <h2>Live Physics Preview</h2>
-          <span class="badge" id="canvas-badge">Canvas 60FPS</span>
+    <!-- CENTER STAGE -->
+    <section class="stage-center" aria-label="Live preview and video player">
+      <div class="stage-toolbar">
+        <div class="view-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-live" role="tab" aria-selected="true">Live Preview (9:16)</button>
+          <button type="button" class="tab-btn" id="tab-player" role="tab" aria-selected="false">MP4 Player</button>
         </div>
-        <div class="preview-actions">
-          <button type="button" class="btn btn-secondary" id="btn-sim-restart">🔄 Restart Sim</button>
-          <button type="button" class="btn btn-secondary" id="btn-sim-toggle">⏸ Pause Sim</button>
-        </div>
-      </div>
-
-      <div class="canvas-wrapper">
-        <canvas id="stage" width="1080" height="1920"></canvas>
-        <div class="canvas-overlay" id="canvas-overlay">
-          <div class="overlay-title" id="overlay-title">WORLD FLAGS TOURNAMENT</div>
-          <div class="overlay-sub" id="overlay-sub">WIN = ADVANCE TO NEXT ROUND!</div>
-          <div class="overlay-round" id="overlay-round">ROUND 1</div>
+        <div class="live-badges">
+          <span class="badge" id="hud-phase">COUNTDOWN</span>
+          <span class="badge badge-accent" id="hud-timer">00s / 30s</span>
         </div>
       </div>
 
-      <!-- SERVER VIDEOS DRAWER -->
-      <div class="card video-card">
-        <div class="card-head">
-          <h2>Exported Videos (<span id="video-count">0</span>)</h2>
-          <button type="button" class="btn btn-xs" id="btn-refresh-videos">🔄 Refresh</button>
+      <div class="phone-frame" id="live-view">
+        <canvas id="preview-canvas" width="720" height="1280"></canvas>
+      </div>
+
+      <div class="phone-frame hidden" id="player-view">
+        <video id="mp4-player" controls playsinline></video>
+        <div class="player-empty" id="player-empty">
+          <p>No MP4 selected yet. Click <strong>Generate Real MP4</strong> on the right or pick a video from your library.</p>
         </div>
-        <div class="video-list" id="video-list">
-          <p class="empty-text">No videos exported yet. Click <strong>Export MP4</strong> to create your first short!</p>
+      </div>
+
+      <div class="transport-bar" id="transport-bar">
+        <button type="button" class="btn btn-secondary" id="btn-play-pause">Pause</button>
+        <button type="button" class="btn btn-secondary" id="btn-restart">Restart</button>
+        <div class="speed-group" role="group" aria-label="Playback speed">
+          <button type="button" class="btn btn-xs speed-btn" data-speed="0.5">0.5x</button>
+          <button type="button" class="btn btn-xs speed-btn active" data-speed="1">1x</button>
+          <button type="button" class="btn btn-xs speed-btn" data-speed="2">2x</button>
         </div>
+        <button type="button" class="btn btn-secondary" id="btn-live-audio">Audio: OFF</button>
+        <button type="button" class="btn btn-secondary" id="btn-snapshot">Snap PNG</button>
       </div>
     </section>
-  </main>
 
-  <!-- RENDER MODAL -->
-  <div class="modal-backdrop hidden" id="render-modal">
-    <div class="modal">
-      <h3 id="modal-title">Rendering MP4 Video...</h3>
-      <p id="modal-desc">Python OpenCV + FFmpeg engine is generating 60FPS Short...</p>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="modal-progress" style="width: 0%;"></div>
-      </div>
-      <div class="modal-info">
-        <span id="modal-percent">0%</span>
-        <span id="modal-eta">Processing frames...</span>
-      </div>
-      <button type="button" class="btn btn-secondary hidden" id="modal-close-btn">Close</button>
-    </div>
-  </div>
+    <!-- RIGHT SIDE CONTROLS -->
+    <aside class="panel panel-right" aria-label="Audio, export, live stats, and output library">
+      <section class="card">
+        <div class="card-head">
+          <h2>6. Audio &amp; Bass Studio</h2>
+        </div>
+        <label class="field">
+          <span>Music Track Style</span>
+          <select id="ctrl-audio_style"></select>
+        </label>
+        <div class="slider-list">
+          <label class="slider-row">
+            <span>Beat Tempo <strong id="val-bpm">150 BPM</strong></span>
+            <input type="range" id="ctrl-bpm" min="100" max="185" step="1" value="150">
+          </label>
+          <label class="slider-row">
+            <span>Bass Boost (808 Punch) <strong id="val-bass_boost">140%</strong></span>
+            <input type="range" id="ctrl-bass_boost" min="0.4" max="2.5" step="0.1" value="1.4">
+          </label>
+          <label class="slider-row">
+            <span>Music Volume <strong id="val-music_vol">75%</strong></span>
+            <input type="range" id="ctrl-music_vol" min="0" max="1.2" step="0.05" value="0.75">
+          </label>
+          <label class="slider-row">
+            <span>SFX Volume <strong id="val-sfx_vol">85%</strong></span>
+            <input type="range" id="ctrl-sfx_vol" min="0" max="1.2" step="0.05" value="0.85">
+          </label>
+        </div>
+        <label class="toggle-item"><input type="checkbox" id="ctrl-sfx_enabled" checked><span>Enable Hit / KO / Victory SFX</span></label>
+      </section>
+
+      <section class="card export-card">
+        <div class="card-head">
+          <h2>7. Real MP4 Export</h2>
+        </div>
+        <div class="export-grid">
+          <label class="field">
+            <span>Resolution</span>
+            <select id="ctrl-resolution">
+              <option value="720x1280">720x1280 (HD 9:16)</option>
+              <option value="1080x1920">1080x1920 (Full HD)</option>
+              <option value="2160x3840" selected>🔥 2160x3840 (4K Ultra HD)</option>
+              <option value="4320x7680">🌟 4320x7680 (8K Super HD)</option>
+              <option value="8640x15360">⚡ 8640x15360 (16K Extreme)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Frame Rate</span>
+            <select id="ctrl-fps">
+              <option value="30">30 FPS</option>
+              <option value="60">60 FPS</option>
+              <option value="120" selected>⚡ 120 FPS Ultra</option>
+            </select>
+          </label>
+        </div>
+        <label class="slider-row">
+          <span>Video Duration <strong id="val-duration">45s</strong></span>
+          <input type="range" id="ctrl-duration" min="10" max="1800" step="10" value="45">
+        </label>
+        <label class="field">
+          <span>Output Filename (.mp4)</span>
+          <input type="text" id="ctrl-filename" placeholder="auto-generated if blank">
+        </label>
+        <button type="button" class="btn btn-primary btn-full" id="btn-generate-mp4">GENERATE REAL MP4</button>
+
+        <div class="progress-wrap hidden" id="render-progress-wrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="render-progress-fill"></div>
+          </div>
+          <p class="progress-text" id="render-progress-text">Starting...</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>8. Live Match Telemetry</h2>
+        </div>
+        <div class="telemetry-list" id="telemetry-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>9. Generated Shorts (<span id="video-count">0</span>)</h2>
+          <button type="button" class="btn btn-xs" id="btn-refresh-videos">Refresh</button>
+        </div>
+        <div class="video-library" id="video-library"></div>
+      </section>
+    </aside>
+  </main>
 
   <script src="app.js"></script>
 </body>
