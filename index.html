@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viral Shorts Studio — Multi-Port Hybrid Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">VS</span>
+      <div>
+        <h1>Viral Shorts Studio</h1>
+        <p class="brand-sub">Real Physics • Hybrid Online / Offline Canvas Engine</p>
+      </div>
+    </div>
+
+    <div class="presets-bar" id="presets-bar"></div>
+
+    <div class="topbar-actions">
+      <div class="port-selector">
+        <label for="port-select">Port:</label>
+        <select id="port-select">
+          <option value="auto" selected>Auto (8765 / 8976)</option>
+          <option value="8765">8765</option>
+          <option value="8976">8976</option>
+        </select>
+      </div>
+      <span class="status-pill status-connecting" id="server-status">Checking Connection...</span>
+      <button type="button" class="btn btn-primary" id="btn-export-mp4">🎬 Export MP4</button>
+    </div>
+  </header>
+
+  <main class="studio-grid">
+    <!-- LEFT PANEL: CONTROLS & CONFIG -->
+    <aside class="panel panel-left">
+      <section class="card">
+        <div class="card-head">
+          <h2>1. Format Mode</h2>
+        </div>
+        <div class="mode-grid" id="mode-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>2. Hook Titles</h2>
+        </div>
+        <div class="field-stack">
+          <label class="field">
+            <span>Top Headline</span>
+            <input type="text" id="input-title" maxlength="36" value="WORLD FLAGS TOURNAMENT">
+          </label>
+          <label class="field">
+            <span>Sub-Hook</span>
+            <input type="text" id="input-subtitle" maxlength="40" value="WIN = ADVANCE TO NEXT ROUND!">
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>3. Fighters (<span id="selected-count">4</span>/40)</h2>
+          <div class="mini-actions">
+            <button type="button" class="btn btn-xs btn-primary" id="btn-all-40">All 40</button>
+            <button type="button" class="btn btn-xs" id="btn-top-16">Top 16</button>
+            <button type="button" class="btn btn-xs" id="btn-random-4">Rand 4</button>
+            <button type="button" class="btn btn-xs" id="btn-clear-fighters">Reset</button>
+          </div>
+        </div>
+        <div class="selected-roster" id="selected-roster"></div>
+        <label class="field">
+          <input type="search" id="country-search" placeholder="Search countries (India, USA, Japan, Brazil)...">
+        </label>
+        <div class="country-grid" id="country-grid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>4. Tournament Rules</h2>
+        </div>
+        <div class="toggle-grid">
+          <label class="toggle-item"><input type="checkbox" id="ctrl-tournament_loop" checked><span>Win → Next Round</span></label>
+          <label class="toggle-item"><input type="checkbox" id="ctrl-infinity_loop" checked><span>∞ Infinity Loop</span></label>
+        </div>
+        <div class="slider-list">
+          <label class="slider-row">
+            <span>Fighters / Round <strong id="val-fighters_per_round">4</strong></span>
+            <input type="range" id="ctrl-fighters_per_round" min="2" max="12" step="1" value="4">
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>5. Arena Theme &amp; Physics (22+ Themes)</h2>
+          <button type="button" class="btn btn-xs" id="btn-reset-physics">Reset</button>
+        </div>
+        <div class="field-stack" style="margin-bottom: 12px;">
+          <label class="field">
+            <span>Arena Visual Theme</span>
+            <select id="ctrl-theme"></select>
+          </label>
+        </div>
+        <div class="slider-list">
+          <label class="slider-row">
+            <span>Gravity <strong id="val-gravity">980</strong></span>
+            <input type="range" id="ctrl-gravity" min="200" max="2500" step="50" value="980">
+          </label>
+          <label class="slider-row">
+            <span>Bounciness <strong id="val-restitution">0.75</strong></span>
+            <input type="range" id="ctrl-restitution" min="0.2" max="0.98" step="0.02" value="0.75">
+          </label>
+          <label class="slider-row">
+            <span>Bass Boost <strong id="val-bass_boost">1.5</strong></span>
+            <input type="range" id="ctrl-bass_boost" min="0.5" max="3.0" step="0.1" value="1.5">
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>6. Export Quality (4K & 120 FPS)</h2>
+        </div>
+        <div class="field-stack">
+          <label class="field">
+            <span>Resolution Preset</span>
+            <select id="ctrl-resolution">
+              <option value="720p">720p HD (720x1280)</option>
+              <option value="1080p">1080p Full HD (1080x1920)</option>
+              <option value="4k" selected>🔥 4K Ultra HD (2160x3840)</option>
+              <option value="8k">🌟 8K Super HD (4320x7680)</option>
+              <option value="16k">⚡ 16K Extreme Ultra (8640x15360)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Frame Rate (FPS)</span>
+            <select id="ctrl-fps">
+              <option value="30">30 FPS Standard</option>
+              <option value="60">60 FPS Smooth</option>
+              <option value="120" selected>⚡ 120 FPS Ultra Smooth</option>
+            </select>
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <!-- RIGHT PANEL: LIVE PREVIEW & VIDEO DRAWER -->
+    <section class="panel panel-right">
+      <div class="preview-header">
+        <div class="preview-title">
+          <h2>Live Physics Preview</h2>
+          <span class="badge" id="canvas-badge">Canvas 60FPS</span>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-secondary" id="btn-sim-restart">🔄 Restart Sim</button>
+          <button type="button" class="btn btn-secondary" id="btn-sim-toggle">⏸ Pause Sim</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="stage" width="1080" height="1920"></canvas>
+        <div class="canvas-overlay" id="canvas-overlay">
+          <div class="overlay-title" id="overlay-title">WORLD FLAGS TOURNAMENT</div>
+          <div class="overlay-sub" id="overlay-sub">WIN = ADVANCE TO NEXT ROUND!</div>
+          <div class="overlay-round" id="overlay-round">ROUND 1</div>
+        </div>
+      </div>
+
+      <!-- SERVER VIDEOS DRAWER -->
+      <div class="card video-card">
+        <div class="card-head">
+          <h2>Exported Videos (<span id="video-count">0</span>)</h2>
+          <button type="button" class="btn btn-xs" id="btn-refresh-videos">🔄 Refresh</button>
+        </div>
+        <div class="video-list" id="video-list">
+          <p class="empty-text">No videos exported yet. Click <strong>Export MP4</strong> to create your first short!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RENDER MODAL -->
+  <div class="modal-backdrop hidden" id="render-modal">
+    <div class="modal">
+      <h3 id="modal-title">Rendering MP4 Video...</h3>
+      <p id="modal-desc">Python OpenCV + FFmpeg engine is generating 60FPS Short...</p>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="modal-progress" style="width: 0%;"></div>
+      </div>
+      <div class="modal-info">
+        <span id="modal-percent">0%</span>
+        <span id="modal-eta">Processing frames...</span>
+      </div>
+      <button type="button" class="btn btn-secondary hidden" id="modal-close-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
